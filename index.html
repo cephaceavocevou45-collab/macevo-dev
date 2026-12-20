@@ -63,15 +63,23 @@ h1{font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:.97;font-weight:700;max-widt
 .job h3{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1}
 .job p{margin:0;color:var(--mute);max-width:46ch}
 .job em{font-style:normal;font-size:.9rem;padding:.25rem .75rem;border:1.5px solid var(--mint);border-radius:999px;white-space:nowrap}
+.job-meta{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.job-meta a{font-size:.9rem;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .about{padding:8vh 0 12vh}
 .card{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(1.6rem,5vw,3.4rem);display:grid;gap:2rem;grid-template-columns:1.2fr 1fr}
 .card h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1}
 .card p{margin:1rem 0 1.6rem;opacity:.82;max-width:46ch}
 .card .btn{border-color:var(--bg);background:var(--bg);color:var(--ink)}
-.card ul{margin:0;padding:0;list-style:none;display:grid;gap:.9rem;align-content:center}
-.card li{padding-left:1.1rem;border-left:2px solid var(--mint)}
+.contact-info{display:grid;gap:1rem;align-content:center}
+.contact-details{display:grid;gap:.8rem}
+.contact-details p{margin:0;padding-left:1.1rem;border-left:2px solid var(--mint);opacity:1}
+.contact-details strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;opacity:.65}
+.contact-details a{text-decoration:underline;text-underline-offset:3px}
+.social-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.social-links a{border:1px solid color-mix(in srgb,var(--bg) 28%,transparent);border-radius:999px;padding:.35rem .7rem;font-size:.82rem;text-decoration:none}
+.social-links a:hover{background:var(--bg);color:var(--ink)}
 footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
-@media (max-width:760px){.right a{display:none}.card{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:.5rem}.job em{justify-self:start}.pin{padding-bottom:8vh}}
+@media (max-width:760px){.right a{display:none}.card{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:.5rem}.job-meta{justify-self:start}.pin{padding-bottom:8vh}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -84,7 +92,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 <section class="hero"><div class="wrap">
 <h1 data-i="h1"></h1>
 <p class="lead" data-i="lead"></p>
-<div class="btns"><a class="btn p" href="#work" data-i="b1"></a><a class="btn" href="#contact" data-i="b2"></a></div>
+<div class="btns"><a class="btn p" href="#projects" data-i="b1"></a><a class="btn" href="#contact" data-i="b2"></a></div>
 </div></section>
 
 <section class="story" id="story"><div class="pin"><div class="wrap">
@@ -103,17 +111,29 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 </div></section>
 
 <section class="sec" id="work"><div class="wrap">
-<h2 data-i="wh"></h2>
+<h2 id="projects" data-i="wh"></h2>
 <ul class="jobs">
-<li class="job"><h3>MACDIOS</h3><p data-i="w1p"></p><em data-i="w1t"></em></li>
-<li class="job"><h3>Amour-des-apôtres</h3><p data-i="w2p"></p><em>Angular · Node.js</em></li>
-<li class="job"><h3>MAHOUDJRO IA</h3><p data-i="w3p"></p><em data-i="w3t"></em></li>
-<li class="job"><h3 data-i="w4"></h3><p data-i="w4p"></p><em data-i="w4t"></em></li>
+<li class="job"><h3>MACDIOS</h3><p data-fr="Application de gestion commerciale pour les ventes, le stock et les crédits clients." data-en="Business management application for sales, inventory and customer credit."></p><div class="job-meta"><em data-fr="Projet personnel · terminé" data-en="Personal project · completed"></em><a href="https://soothing-perception-production-e842d339.up.railway.app/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
+<li class="job"><h3>DEV TRADE</h3><p data-fr="Application responsive de journal de trading pour suivre les opérations et analyser les résultats." data-en="Responsive trading journal for recording trades and analyzing results."></p><div class="job-meta"><em data-fr="Projet personnel · terminé" data-en="Personal project · completed"></em><a href="https://dev-trade.cephacemacevo.workers.dev/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
+<li class="job"><h3>MAHOUDJRO IA</h3><p data-fr="Espace de travail SaaS avec conversations, contacts, campagnes et outils d’équipe assistés par IA." data-en="SaaS workspace for conversations, contacts, campaigns and AI-assisted team tools."></p><div class="job-meta"><em data-fr="Projet client · terminé" data-en="Client project · completed"></em><a href="https://mahoudjro-ia.cephacemacevo.workers.dev/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
+<li class="job"><h3>MACEVO</h3><p data-fr="Plateforme destinée à aider les étudiants à créer et gérer leurs rapports et mémoires." data-en="Platform to help students create and manage academic reports and dissertations."></p><div class="job-meta"><em data-fr="Projet client · terminé" data-en="Client project · completed"></em><a href="https://macevo.pages.dev/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
+<li class="job"><h3>Agencis</h3><p data-fr="Application de gestion avec tableau de bord, gestion des utilisateurs, statistiques et suivi des opérations." data-en="Management application with a dashboard, user administration, statistics and operational tracking."></p><div class="job-meta"><em data-fr="Projet client · terminé" data-en="Client project · completed"></em></div></li>
+<li class="job"><h3>DevisFlash</h3><p data-fr="Application SaaS de création de devis, factures et reçus, accessible depuis différents appareils." data-en="SaaS application for creating quotes, invoices and receipts across devices."></p><div class="job-meta"><em data-fr="Projet client · terminé" data-en="Client project · completed"></em><a href="https://devisflash.cephacemacevo.workers.dev/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
+<li class="job"><h3>Molah</h3><p data-fr="Boutique e-commerce avec catalogue de produits, panier, commandes et espace administrateur." data-en="E-commerce store with a product catalogue, cart, orders and administration area."></p><div class="job-meta"><em data-fr="Projet client · terminé" data-en="Client project · completed"></em></div></li>
+<li class="job"><h3>Amour des Apôtres</h3><p data-fr="Application web et mobile pour consulter les programmes d’une communauté paroissiale." data-en="Web and mobile application for browsing a parish community’s programmes."></p><div class="job-meta"><em data-fr="Projet client · terminé" data-en="Client project · completed"></em><a href="https://5bca1368.amour-des-ap-tres.pages.dev/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
+<li class="job"><h3>BéninFeast</h3><p data-fr="Site de restaurant avec menu, galerie, réservation et contact WhatsApp." data-en="Restaurant website with a menu, gallery, reservations and WhatsApp contact."></p><div class="job-meta"><em data-fr="Projet client · terminé" data-en="Client project · completed"></em></div></li>
+<li class="job"><h3>The Eat Food</h3><p data-fr="Site de livraison de repas faits maison à Cotonou et Calavi, avec menu et panier." data-en="Home-cooked meal delivery website for Cotonou and Calavi, with a menu and cart."></p><div class="job-meta"><em data-fr="Projet client · terminé" data-en="Client project · completed"></em><a href="https://the-eat-food.cephacemacevo.workers.dev/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
+<li class="job"><h3>Restaurant Le Caviar</h3><p data-fr="Maquette interactive de restaurant avec menu, panier, galerie et réservation WhatsApp." data-en="Interactive restaurant mockup with a menu, cart, gallery and WhatsApp reservations."></p><div class="job-meta"><em data-fr="Prototype · terminé" data-en="Prototype · completed"></em><a href="https://portfolio.cephacemacevo.workers.dev/demos/le-caviar.html" target="_blank" rel="noopener noreferrer" data-fr="Voir la maquette ↗" data-en="View mockup ↗"></a></div></li>
+<li class="job"><h3>Nègro Palace</h3><p data-fr="Maquette de bar-restaurant avec navigation, menu et contact pour les réservations." data-en="Bar and restaurant mockup with navigation, menu and reservation contact."></p><div class="job-meta"><em data-fr="Prototype · terminé" data-en="Prototype · completed"></em><a href="https://portfolio.cephacemacevo.workers.dev/demos/negro-palace.html" target="_blank" rel="noopener noreferrer" data-fr="Voir la maquette ↗" data-en="View mockup ↗"></a></div></li>
+<li class="job"><h3>The Summit Restaurant</h3><p data-fr="Maquette web de restaurant pour présenter le menu, la galerie et les contacts." data-en="Restaurant website mockup featuring a menu, gallery and contact details."></p><div class="job-meta"><em data-fr="Prototype · terminé" data-en="Prototype · completed"></em><a href="https://portfolio.cephacemacevo.workers.dev/demos/the-summit.html" target="_blank" rel="noopener noreferrer" data-fr="Voir la maquette ↗" data-en="View mockup ↗"></a></div></li>
+<li class="job"><h3>La Cabane du Pêcheur</h3><p data-fr="Maquette interactive de restaurant avec menu, panier, galerie et réservation." data-en="Interactive restaurant mockup with a menu, cart, gallery and reservations."></p><div class="job-meta"><em data-fr="Prototype · terminé" data-en="Prototype · completed"></em><a href="https://portfolio.cephacemacevo.workers.dev/demos/cabane-du-pecheur.html" target="_blank" rel="noopener noreferrer" data-fr="Voir la maquette ↗" data-en="View mockup ↗"></a></div></li>
+<li class="job"><h3>Bar-restaurant Bidossèssi</h3><p data-fr="Maquette de restaurant avec présentation, carte, galerie et liens de réservation." data-en="Restaurant mockup with an introduction, menu, gallery and reservation links."></p><div class="job-meta"><em data-fr="Prototype · terminé" data-en="Prototype · completed"></em><a href="https://portfolio.cephacemacevo.workers.dev/demos/bidossessi.html" target="_blank" rel="noopener noreferrer" data-fr="Voir la maquette ↗" data-en="View mockup ↗"></a></div></li>
 </ul></div></section>
 
 <section class="about" id="contact"><div class="wrap"><div class="card">
-<div><h2 data-i="ch"></h2><p data-i="cp"></p><a class="btn" href="https://cephacemacevo.workers.dev" data-i="cta"></a></div>
-<ul><li data-i="c1"></li><li data-i="c2"></li><li data-i="c3"></li></ul></div></div></section>
+<div><h2 data-i="ch"></h2><p data-i="cp"></p><a class="btn" href="https://portfolio.cephacemacevo.workers.dev/#projects" target="_blank" rel="noopener noreferrer" data-i="cta"></a></div>
+<div class="contact-info"><div class="contact-details"><p><strong data-fr="WhatsApp" data-en="WhatsApp">WhatsApp</strong><a href="https://wa.me/2290157179683?text=Bonjour%20Cephace%2C%20j%E2%80%99aimerais%20parler%20d%E2%80%99un%20projet%20web." target="_blank" rel="noopener noreferrer">+229 01 57 17 96 83</a></p><p><strong data-fr="Téléphone" data-en="Phone">Téléphone</strong><a href="tel:+2290157179683" data-fr="Appeler directement" data-en="Call directly"></a></p><p><strong data-fr="E-mail" data-en="Email">E-mail</strong><a href="mailto:macevopro@gmail.com">macevopro@gmail.com</a></p><p><strong data-fr="Localisation" data-en="Location">Localisation</strong><span data-fr="Cotonou, Bénin · disponible à l’international" data-en="Cotonou, Benin · available internationally"></span></p></div>
+<nav class="social-links" aria-label="Réseaux sociaux"><a href="https://github.com/cephaceavocevou45-collab" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.snapchat.com/add/cephace16" target="_blank" rel="noopener noreferrer">Snapchat ↗</a><a href="https://x.com/MACEVODev" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.threads.com/@macevo.dev" target="_blank" rel="noopener noreferrer">Threads ↗</a><a href="https://www.instagram.com/macevo.dev/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.tiktok.com/@macevo.dev" target="_blank" rel="noopener noreferrer">TikTok ↗</a></nav></div></div></div></section>
 </main>
 <footer><div class="wrap" data-i="foot"></div></footer>
 
@@ -136,7 +156,7 @@ v1:"Sites vitrines",v1p:"Pages rapides, animées et pensées pour convertir : re
 v2:"Applications web",v2p:"Outils sur mesure en Angular, React et Node.js : stocks, ventes, abonnements, espaces membres.",
 v3:"IA appliquée au code",v3p:"Assistants de messagerie, automatisations et développement accéléré par l’IA pour livrer plus vite sans sacrifier la qualité.",
 v4:"E-commerce",v4p:"Boutiques en ligne et paiements pour une clientèle locale ou internationale.",
-wh:"Réalisations.",
+wh:"Toutes mes réalisations.",
 w1p:"Gestion de boutique : stocks, ventes, dettes et abonnements.",w1t:"Application",
 w2p:"Application web complète développée de bout en bout.",
 w3p:"Espace de travail de messagerie multicanal : WhatsApp, Messenger, Instagram, Telegram.",w3t:"En cours",
@@ -157,7 +177,7 @@ v1:"Marketing websites",v1p:"Fast, animated pages designed to convert: restauran
 v2:"Web applications",v2p:"Custom tools in Angular, React and Node.js: stock, sales, subscriptions, member areas.",
 v3:"AI-assisted engineering",v3p:"Messaging assistants, automations and AI-accelerated development to ship faster without cutting quality.",
 v4:"E-commerce",v4p:"Online shops and payments for local or international customers.",
-wh:"Selected work.",
+wh:"All completed projects.",
 w1p:"Shop management: stock, sales, debts and subscriptions.",w1t:"Application",
 w2p:"Full web application built end to end.",
 w3p:"Multichannel messaging workspace: WhatsApp, Messenger, Instagram, Telegram.",w3t:"In progress",
@@ -170,6 +190,7 @@ try{var sv=localStorage.getItem('mdev-lang');if(sv==='fr'||sv==='en')lang=sv;}ca
 var btn=document.getElementById('lang');
 function apply(){var t=D[lang];document.documentElement.lang=lang;document.title=t.title;
 document.querySelectorAll('[data-i]').forEach(function(n){n.textContent=t[n.getAttribute('data-i')]});
+document.querySelectorAll('[data-fr][data-en]').forEach(function(n){n.textContent=n.getAttribute('data-'+lang)});
 btn.textContent=t.lb;btn.setAttribute('aria-label',t.ll);}
 btn.addEventListener('click',function(){lang=lang==='fr'?'en':'fr';apply();try{localStorage.setItem('mdev-lang',lang)}catch(e){}});
 apply();
