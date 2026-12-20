@@ -11,8 +11,8 @@
 <style>
 :root{--bg:#F2F4F8;--ink:#0F172A;--mute:#52607A;--blue:#2437F5;--mint:#0FA67A;--line:#C9D2E4;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1020;--ink:#E8ECF8;--mute:#9AA6C4;--blue:#8393FF;--mint:#3DDBA9;--line:#26304D}}
-:root[data-theme="dark"]{--bg:#0B1020;--ink:#E8ECF8;--mute:#9AA6C4;--blue:#8393FF;--mint:#3DDBA9;--line:#26304D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151923;--ink:#F1F3F8;--mute:#C0C7D4;--blue:#AAB4FF;--mint:#63E5BB;--line:#39404F}}
+:root[data-theme="dark"]{--bg:#151923;--ink:#F1F3F8;--mute:#C0C7D4;--blue:#AAB4FF;--mint:#63E5BB;--line:#39404F}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -64,6 +64,7 @@ h1{font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:.97;font-weight:700;max-widt
 .job p{margin:0;color:var(--mute);max-width:46ch}
 .job em{font-style:normal;font-size:.9rem;padding:.25rem .75rem;border:1.5px solid var(--mint);border-radius:999px;white-space:nowrap}
 .job-meta{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.project-note{max-width:68ch;margin:-1.6rem 0 2rem;color:var(--mute);font-size:.98rem}
 .job-meta a{font-size:.9rem;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .about{padding:8vh 0 12vh}
 .card{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(1.6rem,5vw,3.4rem);display:grid;gap:2rem;grid-template-columns:1.2fr 1fr}
@@ -79,7 +80,7 @@ h1{font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:.97;font-weight:700;max-widt
 .social-links a{border:1px solid color-mix(in srgb,var(--bg) 28%,transparent);border-radius:999px;padding:.35rem .7rem;font-size:.82rem;text-decoration:none}
 .social-links a:hover{background:var(--bg);color:var(--ink)}
 footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
-@media (max-width:760px){.right a{display:none}.card{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:.5rem}.job-meta{justify-self:start}.pin{padding-bottom:8vh}}
+@media (max-width:760px){#gl{opacity:.1}.right a{display:none}.card{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:.5rem}.job-meta{justify-self:start}.pin{padding-bottom:8vh}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -112,6 +113,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 
 <section class="sec" id="work"><div class="wrap">
 <h2 id="projects" data-i="wh"></h2>
+<p class="project-note" data-fr="Cette sélection présente quelques projets réalisés. Tous les projets clients ne peuvent pas être affichés : certains clients ne nous autorisent pas à les publier dans notre portfolio." data-en="This selection shows some of our completed work. We cannot display every client project because some clients do not authorize us to publish their work in our portfolio."></p>
 <ul class="jobs">
 <li class="job"><h3>MACDIOS</h3><p data-fr="Application de gestion commerciale pour les ventes, le stock et les crédits clients." data-en="Business management application for sales, inventory and customer credit."></p><div class="job-meta"><em data-fr="Projet personnel · terminé" data-en="Personal project · completed"></em><a href="https://soothing-perception-production-e842d339.up.railway.app/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
 <li class="job"><h3>DEV TRADE</h3><p data-fr="Application responsive de journal de trading pour suivre les opérations et analyser les résultats." data-en="Responsive trading journal for recording trades and analyzing results."></p><div class="job-meta"><em data-fr="Projet personnel · terminé" data-en="Personal project · completed"></em><a href="https://dev-trade.cephacemacevo.workers.dev/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir le projet ↗" data-en="Open project ↗"></a></div></li>
@@ -153,13 +155,13 @@ s2h:"Concevoir et construire.",s2p:"Maquette d’abord, puis code propre : inter
 s3h:"Livrer et accompagner.",s3p:"Mise en ligne, prise en main, évolutions : le produit grandit avec votre activité.",
 sh:"Ce que je construis.",
 v1:"Sites vitrines",v1p:"Pages rapides, animées et pensées pour convertir : restaurants, boutiques, entreprises. Commandes et réservations par WhatsApp.",
-v2:"Applications web",v2p:"Outils sur mesure en Angular, React et Node.js : stocks, ventes, abonnements, espaces membres.",
+v2:"Applications web",v2p:"Applications complètes, du frontend au backend : interfaces Angular et React, API et services Node.js, bases de données, authentification et logique métier pour les stocks, ventes, abonnements et espaces membres.",
 v3:"IA appliquée au code",v3p:"Assistants de messagerie, automatisations et développement accéléré par l’IA pour livrer plus vite sans sacrifier la qualité.",
 v4:"E-commerce",v4p:"Boutiques en ligne et paiements pour une clientèle locale ou internationale.",
 wh:"Toutes mes réalisations.",
 w1p:"Gestion de boutique : stocks, ventes, dettes et abonnements.",w1t:"Application",
 w2p:"Application web complète développée de bout en bout.",
-w3p:"Espace de travail de messagerie multicanal : WhatsApp, Messenger, Instagram, Telegram.",w3t:"En cours",
+w3p:"Espace de travail de messagerie multicanal : WhatsApp, Messenger, Instagram, Telegram.",w3t:"Terminé",
 w4:"Sites de restaurants",w4p:"Maquettes pour des restaurants de Cotonou et d’Abomey-Calavi : menu, photos, réservation par WhatsApp.",w4t:"Maquettes",
 ch:"Un projet en tête\u00a0?",cp:"Parlons-en et définissons ensemble la première version.",cta:"Voir le portfolio",
 c1:"Mobile d’abord, rapide et accessible",c2:"Interface bilingue français et anglais",c3:"Thèmes clair et sombre",
@@ -174,13 +176,13 @@ s2h:"Design and build.",s2p:"Mockup first, then clean code: smooth interfaces, m
 s3h:"Launch and support.",s3p:"Go-live, hand-over, updates: the product grows with your business.",
 sh:"What I build.",
 v1:"Marketing websites",v1p:"Fast, animated pages designed to convert: restaurants, shops, companies. Orders and bookings through WhatsApp.",
-v2:"Web applications",v2p:"Custom tools in Angular, React and Node.js: stock, sales, subscriptions, member areas.",
+v2:"Web applications",v2p:"Complete applications from frontend to backend: Angular and React interfaces, Node.js APIs and services, databases, authentication and business logic for inventory, sales, subscriptions and member areas.",
 v3:"AI-assisted engineering",v3p:"Messaging assistants, automations and AI-accelerated development to ship faster without cutting quality.",
 v4:"E-commerce",v4p:"Online shops and payments for local or international customers.",
 wh:"All completed projects.",
 w1p:"Shop management: stock, sales, debts and subscriptions.",w1t:"Application",
 w2p:"Full web application built end to end.",
-w3p:"Multichannel messaging workspace: WhatsApp, Messenger, Instagram, Telegram.",w3t:"In progress",
+w3p:"Multichannel messaging workspace: WhatsApp, Messenger, Instagram and Telegram.",w3t:"Completed",
 w4:"Restaurant websites",w4p:"Mockups for restaurants in Cotonou and Abomey-Calavi: menu, photos, WhatsApp booking.",w4t:"Mockups",
 ch:"Got a project?",cp:"Let’s talk and define the first version together.",cta:"View the portfolio",
 c1:"Mobile-first, fast and accessible",c2:"Bilingual interface, French and English",c3:"Light and dark themes",
