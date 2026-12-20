@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MACEVO.Dev – Sites web et applications sur mesure</title>
+<meta name="claude:search" content="Bilingual (French and English) marketing site for MACEVO.Dev, a full-stack developer studio in Cotonou, Benin. A scroll-driven WebGL point field morphs through three states while the story advances; sections cover services, selected work and contact, with a language switch and light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F8;--ink:#0F172A;--mute:#52607A;--blue:#2437F5;--mint:#0FA67A;--line:#C9D2E4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1020;--ink:#E8ECF8;--mute:#9AA6C4;--blue:#8393FF;--mint:#3DDBA9;--line:#26304D}}
+:root[data-theme="dark"]{--bg:#0B1020;--ink:#E8ECF8;--mute:#9AA6C4;--blue:#8393FF;--mint:#3DDBA9;--line:#26304D}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;margin:0}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;transition:opacity .6s}
+#gl.dim{opacity:.16}
+main,header{position:relative;z-index:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:1.4rem;gap:1rem}
+.brand{font-weight:700;font-size:1.35rem;text-decoration:none}
+.brand i{font-style:normal;color:var(--blue)}
+.right{display:flex;align-items:center;gap:1.6rem;font-size:.95rem}
+.right a{text-decoration:none;color:var(--mute)}.right a:hover{color:var(--ink)}
+.lang{font:500 .85rem "Schibsted Grotesk",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:.35rem .85rem;cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--bg)}
+.hero{min-height:calc(100svh - 5rem);display:flex;align-items:center}
+h1{font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:.97;font-weight:700;max-width:13ch}
+.lead{max-width:46ch;color:var(--mute);font-size:clamp(1.05rem,1.6vw,1.25rem);margin:1.6rem 0 2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.9rem 1.5rem;border-radius:999px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink);transition:transform .2s}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.story{height:300vh}
+.pin{position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;padding-bottom:12vh}
+.steps{position:relative;max-width:30rem;min-height:12rem;padding-left:1.4rem;border-left:2px solid var(--line)}
+.bar{position:absolute;left:-2px;top:0;width:2px;height:33.3%;background:var(--blue);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.step{position:absolute;inset:0 0 auto 1.4rem;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
+.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1;margin-bottom:.8rem}
+.step p{margin:0;color:var(--mute)}
+.sec{padding:12vh 0 6vh}
+.sec>.wrap>h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1;max-width:16ch;margin-bottom:3rem}
+.row{border-top:1.5px solid var(--line)}
+.row:last-child{border-bottom:1.5px solid var(--line)}
+.row button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;padding:1.5rem 0;cursor:pointer;font:700 clamp(1.5rem,3.6vw,2.6rem)/1 "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}
+.row button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row button span{font-size:1.6rem;color:var(--blue);transition:transform .35s}
+.row[data-open="true"] button span{transform:rotate(45deg)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.row[data-open="true"] .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.panel p{margin:0 0 1.6rem;max-width:52ch;color:var(--mute)}
+.jobs{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:1fr 1.6fr auto;gap:1.2rem;align-items:baseline;padding:1.5rem 0;border-top:1.5px solid var(--line)}
+.job:last-child{border-bottom:1.5px solid var(--line)}
+.job h3{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1}
+.job p{margin:0;color:var(--mute);max-width:46ch}
+.job em{font-style:normal;font-size:.9rem;padding:.25rem .75rem;border:1.5px solid var(--mint);border-radius:999px;white-space:nowrap}
+.about{padding:8vh 0 12vh}
+.card{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(1.6rem,5vw,3.4rem);display:grid;gap:2rem;grid-template-columns:1.2fr 1fr}
+.card h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1}
+.card p{margin:1rem 0 1.6rem;opacity:.82;max-width:46ch}
+.card .btn{border-color:var(--bg);background:var(--bg);color:var(--ink)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:.9rem;align-content:center}
+.card li{padding-left:1.1rem;border-left:2px solid var(--mint)}
+footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
+@media (max-width:760px){.right a{display:none}.card{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:.5rem}.job em{justify-self:start}.pin{padding-bottom:8vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><div class="wrap"><a class="brand" href="#top">MACEVO<i>.Dev</i></a>
+<div class="right"><nav style="display:flex;gap:1.6rem" aria-label="Main"><a href="#services" data-i="n1"></a><a href="#work" data-i="n2"></a><a href="#contact" data-i="n3"></a></nav>
+<button class="lang" id="lang" type="button"></button></div></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<h1 data-i="h1"></h1>
+<p class="lead" data-i="lead"></p>
+<div class="btns"><a class="btn p" href="#work" data-i="b1"></a><a class="btn" href="#contact" data-i="b2"></a></div>
+</div></section>
+
+<section class="story" id="story"><div class="pin"><div class="wrap">
+<div class="steps"><div class="bar" id="bar"></div>
+<div class="step on"><h2 data-i="s1h"></h2><p data-i="s1p"></p></div>
+<div class="step"><h2 data-i="s2h"></h2><p data-i="s2p"></p></div>
+<div class="step"><h2 data-i="s3h"></h2><p data-i="s3p"></p></div>
+</div></div></div></section>
+
+<section class="sec" id="services"><div class="wrap">
+<h2 data-i="sh"></h2>
+<div class="row" data-open="false"><button aria-expanded="false" aria-controls="p1" id="b1"><strong data-i="v1"></strong><span aria-hidden="true">+</span></button><div class="panel" id="p1" role="region" aria-labelledby="b1"><div><p data-i="v1p"></p></div></div></div>
+<div class="row" data-open="false"><button aria-expanded="false" aria-controls="p2" id="b2"><strong data-i="v2"></strong><span aria-hidden="true">+</span></button><div class="panel" id="p2" role="region" aria-labelledby="b2"><div><p data-i="v2p"></p></div></div></div>
+<div class="row" data-open="false"><button aria-expanded="false" aria-controls="p3" id="b3"><strong data-i="v3"></strong><span aria-hidden="true">+</span></button><div class="panel" id="p3" role="region" aria-labelledby="b3"><div><p data-i="v3p"></p></div></div></div>
+<div class="row" data-open="false"><button aria-expanded="false" aria-controls="p4" id="b4"><strong data-i="v4"></strong><span aria-hidden="true">+</span></button><div class="panel" id="p4" role="region" aria-labelledby="b4"><div><p data-i="v4p"></p></div></div></div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+<h2 data-i="wh"></h2>
+<ul class="jobs">
+<li class="job"><h3>MACDIOS</h3><p data-i="w1p"></p><em data-i="w1t"></em></li>
+<li class="job"><h3>Amour-des-apôtres</h3><p data-i="w2p"></p><em>Angular · Node.js</em></li>
+<li class="job"><h3>MAHOUDJRO IA</h3><p data-i="w3p"></p><em data-i="w3t"></em></li>
+<li class="job"><h3 data-i="w4"></h3><p data-i="w4p"></p><em data-i="w4t"></em></li>
+</ul></div></section>
+
+<section class="about" id="contact"><div class="wrap"><div class="card">
+<div><h2 data-i="ch"></h2><p data-i="cp"></p><a class="btn" href="https://cephacemacevo.workers.dev" data-i="cta"></a></div>
+<ul><li data-i="c1"></li><li data-i="c2"></li><li data-i="c3"></li></ul></div></div></section>
+</main>
+<footer><div class="wrap" data-i="foot"></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var D={
+fr:{title:"MACEVO.Dev – Sites web et applications sur mesure",ll:"Passer en anglais",lb:"EN",
+n1:"Services",n2:"Réalisations",n3:"Contact",
+h1:"Des sites et applications qui marquent les esprits.",
+lead:"MACEVO.Dev conçoit et développe des produits web complets, du design à la mise en ligne, pour les entreprises du Bénin et d’ailleurs.",
+b1:"Voir les réalisations",b2:"Discuter d’un projet",
+s1h:"Comprendre le besoin.",s1p:"On commence par votre activité, vos clients et vos objectifs, pas par la technique.",
+s2h:"Concevoir et construire.",s2p:"Maquette d’abord, puis code propre : interfaces fluides, adaptées au mobile, rapides à charger.",
+s3h:"Livrer et accompagner.",s3p:"Mise en ligne, prise en main, évolutions : le produit grandit avec votre activité.",
+sh:"Ce que je construis.",
+v1:"Sites vitrines",v1p:"Pages rapides, animées et pensées pour convertir : restaurants, boutiques, entreprises. Commandes et réservations par WhatsApp.",
+v2:"Applications web",v2p:"Outils sur mesure en Angular, React et Node.js : stocks, ventes, abonnements, espaces membres.",
+v3:"IA appliquée au code",v3p:"Assistants de messagerie, automatisations et développement accéléré par l’IA pour livrer plus vite sans sacrifier la qualité.",
+v4:"E-commerce",v4p:"Boutiques en ligne et paiements pour une clientèle locale ou internationale.",
+wh:"Réalisations.",
+w1p:"Gestion de boutique : stocks, ventes, dettes et abonnements.",w1t:"Application",
+w2p:"Application web complète développée de bout en bout.",
+w3p:"Espace de travail de messagerie multicanal : WhatsApp, Messenger, Instagram, Telegram.",w3t:"En cours",
+w4:"Sites de restaurants",w4p:"Maquettes pour des restaurants de Cotonou et d’Abomey-Calavi : menu, photos, réservation par WhatsApp.",w4t:"Maquettes",
+ch:"Un projet en tête\u00a0?",cp:"Parlons-en et définissons ensemble la première version.",cta:"Voir le portfolio",
+c1:"Mobile d’abord, rapide et accessible",c2:"Interface bilingue français et anglais",c3:"Thèmes clair et sombre",
+foot:"© 2026 MACEVO.Dev · Cotonou, Bénin"},
+en:{title:"MACEVO.Dev – Custom websites and web applications",ll:"Switch to French",lb:"FR",
+n1:"Services",n2:"Work",n3:"Contact",
+h1:"Websites and apps people remember.",
+lead:"MACEVO.Dev designs and builds complete web products, from design to launch, for businesses in Benin and beyond.",
+b1:"See the work",b2:"Discuss a project",
+s1h:"Understand the need.",s1p:"We start with your business, your customers and your goals, not with technology.",
+s2h:"Design and build.",s2p:"Mockup first, then clean code: smooth interfaces, mobile-ready, fast to load.",
+s3h:"Launch and support.",s3p:"Go-live, hand-over, updates: the product grows with your business.",
+sh:"What I build.",
+v1:"Marketing websites",v1p:"Fast, animated pages designed to convert: restaurants, shops, companies. Orders and bookings through WhatsApp.",
+v2:"Web applications",v2p:"Custom tools in Angular, React and Node.js: stock, sales, subscriptions, member areas.",
+v3:"AI-assisted engineering",v3p:"Messaging assistants, automations and AI-accelerated development to ship faster without cutting quality.",
+v4:"E-commerce",v4p:"Online shops and payments for local or international customers.",
+wh:"Selected work.",
+w1p:"Shop management: stock, sales, debts and subscriptions.",w1t:"Application",
+w2p:"Full web application built end to end.",
+w3p:"Multichannel messaging workspace: WhatsApp, Messenger, Instagram, Telegram.",w3t:"In progress",
+w4:"Restaurant websites",w4p:"Mockups for restaurants in Cotonou and Abomey-Calavi: menu, photos, WhatsApp booking.",w4t:"Mockups",
+ch:"Got a project?",cp:"Let’s talk and define the first version together.",cta:"View the portfolio",
+c1:"Mobile-first, fast and accessible",c2:"Bilingual interface, French and English",c3:"Light and dark themes",
+foot:"© 2026 MACEVO.Dev · Cotonou, Benin"}};
+var lang=(navigator.language||'fr').slice(0,2)==='en'?'en':'fr';
+try{var sv=localStorage.getItem('mdev-lang');if(sv==='fr'||sv==='en')lang=sv;}catch(e){}
+var btn=document.getElementById('lang');
+function apply(){var t=D[lang];document.documentElement.lang=lang;document.title=t.title;
+document.querySelectorAll('[data-i]').forEach(function(n){n.textContent=t[n.getAttribute('data-i')]});
+btn.textContent=t.lb;btn.setAttribute('aria-label',t.ll);}
+btn.addEventListener('click',function(){lang=lang==='fr'?'en':'fr';apply();try{localStorage.setItem('mdev-lang',lang)}catch(e){}});
+apply();
+
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cv=document.getElementById('gl'),target=0,P=0,mx=0,my=0;
+var steps=[].slice.call(document.querySelectorAll('.step')),bar=document.getElementById('bar');
+function setStep(p){var i=p<.34?0:p<.67?1:2;steps.forEach(function(s,k){s.classList.toggle('on',k===i)});bar.style.transform='translateY('+(i*100)+'%)';}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+try{
+  var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,50);C.position.z=6;
+  var N=9000,a=new Float32Array(N*3),b=new Float32Array(N*3),c=new Float32Array(N*3),k=new Float32Array(N);
+  for(var i=0;i<N;i++){
+    a[i*3]=(Math.random()-.5)*9;a[i*3+1]=(Math.random()-.5)*6;a[i*3+2]=(Math.random()-.5)*5;
+    var f=Math.acos(1-2*(i+.5)/N),t=Math.PI*(1+Math.sqrt(5))*i,r=1.7;
+    b[i*3]=r*Math.sin(f)*Math.cos(t);b[i*3+1]=r*Math.sin(f)*Math.sin(t);b[i*3+2]=r*Math.cos(f);
+    c[i*3]=(i%100-50)*.085;c[i*3+1]=(Math.floor(i/100)-45)*.085;c[i*3+2]=0;
+    k[i]=Math.random();
+  }
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(a,3));
+  g.setAttribute('pb',new THREE.BufferAttribute(b,3));
+  g.setAttribute('pc',new THREE.BufferAttribute(c,3));
+  g.setAttribute('k',new THREE.BufferAttribute(k,1));
+  var U={uP:{value:0},uT:{value:0},uS:{value:Math.min(devicePixelRatio,2)*22},c1:{value:new THREE.Color(css('--blue'))},c2:{value:new THREE.Color(css('--mint'))}};
+  var m=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
+  vertexShader:'attribute vec3 pb;attribute vec3 pc;attribute float k;uniform float uP,uT,uS;varying float vK;void main(){float a=smoothstep(0.,1.,clamp(uP,0.,1.));float b=smoothstep(0.,1.,clamp(uP-1.,0.,1.));vec3 q=mix(mix(position,pb,a),pc,b);q+=.05*sin(q.yzx*2.+uT+k*6.28);vec4 mv=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uS*(.6+k*.8)/-mv.z;vK=k;}',
+  fragmentShader:'uniform vec3 c1,c2;varying float vK;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(mix(c1,c2,step(.93,vK)),1.-smoothstep(.25,.5,r));}'});
+  var G=new THREE.Points(g,m);S.add(G);
+  var size=function(){var w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.position.x=w/h>1.1?1.5:0;G.position.y=w/h>1.1?0:1.1;};
+  size();addEventListener('resize',size);
+  var recolor=function(){U.c1.value.set(css('--blue'));U.c2.value.set(css('--mint'))};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor);
+  new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  var clock=new THREE.Clock();
+  (function loop(){
+    P+=(target-P)*.08;U.uP.value=P;
+    if(!reduce){U.uT.value=clock.getElapsedTime()*.6;G.rotation.y+=.0018;}
+    var tilt=P>1?(P-1)*-.9:0;
+    G.rotation.x+=((my*.4+tilt)-G.rotation.x)*.05;
+    G.rotation.z+=((mx*.2)-G.rotation.z)*.05;
+    R.render(S,C);requestAnimationFrame(loop);
+  })();
+}catch(e){cv.style.display='none';}
+if(window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({trigger:'#story',start:'top top',end:'bottom bottom',onUpdate:function(s){target=s.progress*2;setStep(s.progress)}});
+  ScrollTrigger.create({trigger:'#services',start:'top 70%',onToggle:function(s){cv.classList.toggle('dim',s.isActive)}});
+}
+document.querySelectorAll('.row button').forEach(function(bt){
+  bt.addEventListener('click',function(){
+    var row=bt.parentNode,open=row.getAttribute('data-open')==='true';
+    document.querySelectorAll('.row').forEach(function(r){r.setAttribute('data-open','false');r.querySelector('button').setAttribute('aria-expanded','false')});
+    if(!open){row.setAttribute('data-open','true');bt.setAttribute('aria-expanded','true');}
+  });
+});
+})();
+</script>
+</body>
+</html>
